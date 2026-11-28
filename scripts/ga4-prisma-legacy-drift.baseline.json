@@ -1,14 +1,9 @@
 {
-  "explanation": "Remaining drift after schema-only alignment of AuditLog.id, pricing timestamps and Product pricing fields and LoteCompra timestamps and quantity default. Five legacy tables / 18 entries on disposable PostgreSQL. Production parity is unverified.",
+  "explanation": "Remaining legacy drift after matching MarketingMessage foreign-key actions to the migration history and the audited production schema. Four tables / 13 diff entries.",
   "originalCiRun": "https://github.com/sharktank-tech/e-commerce-divine-closet/actions/runs/45437598704",
   "workflowHead": "8244a178e49c4a9ee8a0ece0dde489ee6a8771e0",
-  "tables": 5,
+  "tables": 4,
   "entries": [
-    "[*] Changed the `MarketingMessage` table",
-    "[-] Removed foreign key on columns (campaignId)",
-    "[-] Removed foreign key on columns (subscriberId)",
-    "[+] Added foreign key on columns (subscriberId)",
-    "[+] Added foreign key on columns (campaignId)",
     "[*] Changed the `Product` table",
     "[-] Removed foreign key on columns (lote_id)",
     "[*] Altered column `custo_peca_centavos` (changed from Nullable to Required)",
@@ -66,6 +61,15 @@
   "resolvedLoteCompraQuantityDefault": {
     "previousBaselineEntries": [
       "[*] Altered column `quantidade_pecas` (default changed from `None` to `Some(Value(Int(1)))`)"
+    ]
+  },
+  "resolvedMarketingMessageActions": {
+    "previousBaselineEntries": [
+      "[*] Changed the `MarketingMessage` table",
+      "[-] Removed foreign key on columns (campaignId)",
+      "[-] Removed foreign key on columns (subscriberId)",
+      "[+] Added foreign key on columns (subscriberId)",
+      "[+] Added foreign key on columns (campaignId)"
     ]
   }
 }
