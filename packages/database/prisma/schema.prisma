@@ -529,6 +529,8 @@ model LoteCompra {
   created_at        DateTime   @default(now()) @db.Timestamptz(6)
   updated_at        DateTime   @default(now()) @updatedAt @db.Timestamptz(6)
 
+  @@index([categoria_id], map: "lotes_compra_categoria_id_idx")
+  @@index([data_compra(sort: Desc)], map: "lotes_compra_data_compra_idx")
   @@map("lotes_compra")
 }
 
