@@ -1,5 +1,5 @@
 {
-  "explanation": "Remaining legacy drift after matching MarketingMessage foreign-key actions to the migration history and the audited production schema. Existing lotes_compra indexes are also represented in Prisma. Three tables / 7 diff entries.",
+  "explanation": "Remaining legacy drift after matching MarketingMessage foreign-key actions to the migration history and the audited production schema. Existing lotes_compra indexes are also represented in Prisma. Three tables / 6 diff entries.",
   "originalCiRun": "https://github.com/sharktank-tech/e-commerce-divine-closet/actions/runs/45437598704",
   "workflowHead": "8244a178e49c4a9ee8a0ece0dde489ee6a8771e0",
   "tables": 3,
@@ -7,7 +7,6 @@
     "[*] Changed the `Review` table",
     "[-] Removed unique index on columns (userId, productId)",
     "[*] Changed the `lotes_compra` table",
-    "[-] Removed foreign key on columns (categoria_id)",
     "[+] Added unique index on columns (nome)",
     "[*] Changed the `materiais_embalagem` table",
     "[+] Added unique index on columns (nome)"
@@ -82,6 +81,11 @@
     "previousBaselineEntries": [
       "[*] Changed the `Product` table",
       "[-] Removed foreign key on columns (lote_id)"
+    ]
+  },
+  "resolvedLoteCompraCategoryForeignKey": {
+    "previousBaselineEntries": [
+      "[-] Removed foreign key on columns (categoria_id)"
     ]
   }
 }
