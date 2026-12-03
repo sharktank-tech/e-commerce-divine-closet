@@ -155,8 +155,8 @@ model Product {
   relacionados      String[]   @default([])
 
   lote_id           String?    @db.Uuid
-  custo_peca_centavos Int       @default(0)
-  custo_embalagem_centavos Int      @default(0)
+  custo_peca_centavos Int?       @default(0)
+  custo_embalagem_centavos Int?      @default(0)
   custos_extras_centavos Int       @default(0)
   custos_extras_descricao    String?   @default("")
   markup_percentual        Int?

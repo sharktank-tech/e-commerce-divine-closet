@@ -1,13 +1,11 @@
 {
-  "explanation": "Remaining legacy drift after matching MarketingMessage foreign-key actions to the migration history and the audited production schema. Existing lotes_compra indexes are also represented in Prisma. Four tables / 11 diff entries.",
+  "explanation": "Remaining legacy drift after matching MarketingMessage foreign-key actions to the migration history and the audited production schema. Existing lotes_compra indexes are also represented in Prisma. Four tables / 9 diff entries.",
   "originalCiRun": "https://github.com/sharktank-tech/e-commerce-divine-closet/actions/runs/45437598704",
   "workflowHead": "8244a178e49c4a9ee8a0ece0dde489ee6a8771e0",
   "tables": 4,
   "entries": [
     "[*] Changed the `Product` table",
     "[-] Removed foreign key on columns (lote_id)",
-    "[*] Altered column `custo_peca_centavos` (changed from Nullable to Required)",
-    "[*] Altered column `custo_embalagem_centavos` (changed from Nullable to Required)",
     "[*] Changed the `Review` table",
     "[-] Removed unique index on columns (userId, productId)",
     "[*] Changed the `lotes_compra` table",
@@ -74,6 +72,12 @@
     "previousBaselineEntries": [
       "[-] Removed index on columns (categoria_id)",
       "[-] Removed index on columns (data_compra)"
+    ]
+  },
+  "resolvedProductCostNullability": {
+    "previousBaselineEntries": [
+      "[*] Altered column `custo_peca_centavos` (changed from Nullable to Required)",
+      "[*] Altered column `custo_embalagem_centavos` (changed from Nullable to Required)"
     ]
   }
 }
