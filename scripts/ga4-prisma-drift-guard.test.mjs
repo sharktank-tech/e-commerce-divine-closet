@@ -11,16 +11,16 @@ const example = [
   "",
 ].join("\n");
 
-test("baseline contains 3 remaining legacy tables and 7 change entries", () => {
+test("baseline contains 3 remaining legacy tables and 6 change entries", () => {
   assert.equal(baseline.tables, 3);
-  assert.equal(baseline.entries.length, 7);
-  assert.equal(extractDriftEntries(example).length, 7);
-  assert.deepEqual(verifyKnownDrift(example, 2, baseline), { tables: 3, entries: 7, driftKnown: true });
+  assert.equal(baseline.entries.length, 6);
+  assert.equal(extractDriftEntries(example).length, 6);
+  assert.deepEqual(verifyKnownDrift(example, 2, baseline), { tables: 3, entries: 6, driftKnown: true });
 });
 
 test("Prisma v6 ANSI coloring does not alter the comparison", () => {
   const colored = example.replace("[*] Changed", "\x1b[33m[*] Changed");
-  assert.deepEqual(verifyKnownDrift(colored, 2, baseline), { tables: 3, entries: 7, driftKnown: true });
+  assert.deepEqual(verifyKnownDrift(colored, 2, baseline), { tables: 3, entries: 6, driftKnown: true });
 });
 
 test("new or reordered drift is blocked rather than silently allowed", () => {

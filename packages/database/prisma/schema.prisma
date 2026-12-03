@@ -120,6 +120,7 @@ model Category {
   deletedAt   DateTime?
 
   products Product[]
+  lotesCompra LoteCompra[]
 }
 
 model Product {
@@ -526,6 +527,7 @@ model LoteCompra {
   valor_frete_centavos      Int       @default(0)
   quantidade_pecas    Int
   categoria_id      String?    @db.Uuid
+  categoria         Category? @relation(fields: [categoria_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lotes_compra_categoria_id_fkey")
   observacoes       String?
   created_at        DateTime   @default(now()) @db.Timestamptz(6)
   updated_at        DateTime   @default(now()) @updatedAt @db.Timestamptz(6)
